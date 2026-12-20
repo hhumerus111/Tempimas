@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1115">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Tempimo laikmatis</title>
 <meta name="claude:search" content="Intervalinis laikmatis tempimui ir sporto pratimams telefone. Nustatai pratimo ir poilsio trukmę bei kartus arba paprastą pyptelėjimą kas kelias sekundes, su 3-2-1 signalais ir išsaugotais nustatymais. Tamsus ekranas su dideliais skaičiais; garsas skamba ir užrakinus telefoną. Interval timer, HIIT, Tabata.">
 <style>
@@ -353,6 +356,7 @@ const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => readSettings());
 applySettings((hot && hot.data && hot.data.mode) ? hot.data : store.get('tempimas.last', null));
 renderPresets();
+if ('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js').catch(() => {}); }catch(e){} }
 })();
 </script>
 </body>
